@@ -11,19 +11,6 @@ enum ButtonType {
   disabled,
 }
 
-extension ButtonTypeColor on ButtonType {
-  Color get color {
-    switch (this) {
-      case ButtonType.primary:
-        return Colors.blue;
-      case ButtonType.secondary:
-        return Colors.green;
-      case ButtonType.disabled:
-        return Colors.grey;
-    }
-  }
-}
-
 void main(){
   runApp(MyApp());
 }
@@ -76,9 +63,20 @@ class CustomButton extends StatelessWidget {
 
   const CustomButton({super.key,required this.label,required this.icon,this.position=Position.left,this.type=ButtonType.primary});
 
+  Color get typeColor {
+    switch (type) {
+      case ButtonType.primary:
+        return Colors.blue;
+      case ButtonType.secondary:
+        return Colors.green;
+      case ButtonType.disabled:
+        return Colors.grey;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final color=type.color;
+    final color=typeColor;
     return ElevatedButton(
       onPressed: type==ButtonType.disabled ? null : () {},
       style: ElevatedButton.styleFrom(
